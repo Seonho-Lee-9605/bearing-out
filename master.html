@@ -228,7 +228,7 @@ function intro() {
   if (tab === 'B') return `구매횟수 <b>${st.bMin}~${st.aMin - 1}회</b>인 베어링 ${s.B.total}종 중, 재고 ${st.bStock}개 이하 ${s.B.low}종입니다.`;
   if (tab === 'C') return `구매횟수 <b>${st.cMin}~${st.bMin - 1}회</b>인 가끔 쓰는 베어링 ${s.C.total}종 중, 재고 ${st.cStock}개 이하 ${s.C.low}종입니다. 채우는 데 시간 여유가 있습니다.`;
   if (tab === 'D') return `구매횟수가 0회(구매 이력 없음)인 베어링 ${s.D.total}종 중 재고가 없는 ${s.D.low}종입니다. 알림은 가지 않으며 참고용입니다.`;
-  return '구매대기·구매 버튼으로 요청한 목록입니다. 자동 담기가 IMKmall 장바구니에 담고 결과를 표시합니다. 입고가 기록되면 목록에서 사라집니다. (결제는 IMKmall에서 직접)';
+  return '장바구니에 담기면 아이마켓에서 결제한 뒤 결제완료를 누르세요. 실물이 도착하면 입고를 눌러 재고에 반영하세요.';
 }
 
 // ---- 요청 상태 표시 ----
@@ -254,18 +254,20 @@ function card(it) {
     '<div class="stock' + warn + '">' + it.k + '<small>재고</small></div></div>' +
     '<div class="meta">구매 <b>' + it.cnt + '회</b> · ' + it.g + '등급</div>' +
     imkLine(it.m) +
-    (r ? '<div class="req' + stInfo(r.st).cls + '"><span>' + esc(stInfo(r.st).label) + ' · ' + esc(r.q) + '개</span><button class="mini" data-act="cancel" data-id="' + esc(r.id) + '">취소</button></div>' + (r.note && !/^prev=/.test(r.note) && r.st !== '구매요청' && r.st !== '구매대기' ? '<div class="rnote">' + esc(r.note) + '</div>' : '') : '') +
-    '<div class="act"><div class="stepper"><button data-act="dec" aria-label="수량 줄이기">−</button><input type="number" inputmode="numeric" min="1" value="' + esc(qv) + '" aria-label="수량"><button data-act="inc" aria-label="수량 늘리기">＋</button></div>' +
-    '<button class="btn" data-act="wait">구매대기</button><button class="btn buy" data-act="buy">구매</button></div></div>';
+    (r ? '<div class="req"><span>'+esc(stInfo(r.st).label)+' · '+esc(r.q)+'개</span><button class="mini" data-act="list">구매 목록</button></div>' :
+    '<div class="act"><div class="stepper"><button data-act="dec" aria-label="수량 줄이기">−</button><input type="number" inputmode="numeric" min="1" value="'+esc(qv)+'" aria-label="수량"><button data-act="inc" aria-label="수량 늘리기">＋</button></div><button class="btn buy" data-act="wait">구매대기</button></div>')+'</div>';
 }
 
 function reqCard(r) {
   const cn = catName(r.c), si = stInfo(r.st);
+  const step = r.st==='담김' ? '<button class="btn buy" data-act="paid" data-id="'+esc(r.id)+'">결제완료</button>' :
+    r.st==='결제완료' ? '<button class="btn buy" data-act="receive" data-id="'+esc(r.id)+'">입고</button>' : '';
+  const cancel = r.st==='결제완료' ? '' : '<button class="mini" data-act="cancel" data-id="'+esc(r.id)+'">취소</button>';
   const retry = (r.st === '미등록' || r.st === '확인필요') ? '<button class="mini" data-act="retry" data-id="' + esc(r.id) + '" data-c="' + esc(r.c) + '" data-q="' + esc(r.q) + '">다시 담기</button>' : '';
   return '<div class="card"><div class="top"><div><div class="nm">' + esc(r.n) + '</div><div class="muted">' + (cn ? esc(cn) + ' · ' : '') + esc(r.c) + '</div></div>' +
     '<div class="stock warn" style="background:#edf0f3;color:#283b49">' + esc(r.q) + '<small>개</small></div></div>' +
     imkLine(r.m) +
-    '<div class="req' + si.cls + '"><span>' + esc(si.label) + '</span><span class="reqbtns">' + retry + '<button class="mini" data-act="cancel" data-id="' + esc(r.id) + '">취소</button></span></div>' +
+    '<div class="req' + si.cls + '"><span>' + esc(si.label) + '</span><span class="reqbtns">' + step + retry + cancel + '</span></div>' +
     (r.note && !/^prev=/.test(r.note) && r.st !== '구매요청' && r.st !== '구매대기' ? '<div class="rnote">' + esc(r.note) + '</div>' : '') +
     '<div class="muted" style="margin-top:6px">' + esc(r.ts.slice(5, 16)) + ' · ' + esc(r.by) + '</div></div>';
 }
@@ -336,10 +338,22 @@ async function addReq(card, mode) {
       const rec = { id: d.id, c, n: it ? it.n : c, m: it ? it.m : '', q: qty, st, ts, by: myName(), note: '' };
       if (i >= 0) data.requests[i] = rec; else data.requests.unshift(rec);
       toast(d.noImk ? 'IMK 코드가 없어 자동 담기에서 제외됩니다. 시트 IMK 품목코드 열에 입력하세요' : (mode === 'buy' ? '구매 요청을 기록했습니다' : '구매대기에 담았습니다'));
-      render();
+      tab='R';q='';$('q').value='';render();window.scrollTo(0,0);
     } else if (d.error === 'PIN' || d.error === 'FORBIDDEN') { pin = ''; showGate('PIN이 바뀐 것 같습니다. 마스터 PIN을 다시 입력해주세요.'); }
     else { toast(d.msg || '기록하지 못했습니다'); card.querySelectorAll('button').forEach(b => b.disabled = false); }
   } catch (e) { toast('인터넷 연결을 확인하세요'); card.querySelectorAll('button').forEach(b => b.disabled = false); }
+}
+async function advanceRequest(btn,op){
+  const r=data.requests.find(x=>x.id===btn.dataset.id);
+  if(!r)return;
+  if(!window.confirm(r.n+' '+r.q+'개 · '+(op==='paid'?'실제 결제가 완료되었습니까?':'실물이 도착했습니까? 현재재고에 더합니다.')))return;
+  btn.disabled=true;
+  try{
+    const d=await post({pin,action:'purchaseReq',op,id:r.id,by:myName()});
+    toast(d.ok?(d.state==='입고완료'?'입고를 기록했습니다':'결제완료를 기록했습니다'):d.msg||'처리 결과를 확인해주세요');
+    await load(true);
+  }catch(e){toast('처리 결과를 확인할 수 없습니다. 새로고침해주세요.');}
+  finally{btn.disabled=false;}
 }
 async function cancelReq(id, btn) {
   btn.disabled = true;
@@ -358,10 +372,10 @@ async function retryReq(btn) {
   const c = btn.dataset.c, qty = Number(btn.dataset.q) || 1;
   btn.disabled = true;
   try {
-    const d = await post({ pin, action: 'purchaseReq', op: 'add', mode: 'buy', c, qty, by: myName() });
+    const d = await post({ pin, action: 'purchaseReq', op: 'add', mode: 'wait', c, qty, by: myName() });
     if (d.ok) {
       const r = data.requests.find(x => x.id === d.id);
-      if (r) { r.st = '구매요청'; r.note = ''; r.q = qty; }
+      if (r) { r.st = '구매대기'; r.note = ''; r.q = qty; }
       toast(d.noImk ? 'IMK 코드가 아직 비어 있습니다. 시트 IMK 품목코드 열에 입력하세요' : '다시 담기를 요청했습니다');
       render();
     } else { toast(d.msg || '요청하지 못했습니다'); btn.disabled = false; }
@@ -383,6 +397,8 @@ $('q').addEventListener('input', () => { q = $('q').value.trim(); render(); });
 $('list').addEventListener('click', e => {
   const b = e.target.closest('button[data-act]'); if (!b) return;
   const act = b.dataset.act, cardEl = b.closest('.card');
+  if(act==='list'){tab='R';q='';$('q').value='';render();return;}
+  if(act==='paid'||act==='receive'){advanceRequest(b,act);return;}
   if (act === 'cancel') { cancelReq(b.dataset.id, b); return; }
   if (act === 'retry') { retryReq(b); return; }
   const inp = cardEl.querySelector('.stepper input');
