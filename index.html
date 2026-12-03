@@ -91,21 +91,24 @@ header{padding:14px 12px 10px}.chip{border-radius:8px;min-height:40px}
 @media(max-width:380px){main{gap:7px;padding:8px 8px 0}.brand b{font-size:15px}.item{padding:9px 7px}.item b{font-size:15px}}
 .history-note{font-size:11px;line-height:1.5;margin:0 2px 8px}.history-count{font-size:11px;font-weight:500}#hist .h{padding:10px 9px;border:1px solid var(--line);line-height:1.5}#hist .n{font-size:15px;overflow-wrap:anywhere;word-break:normal}#hist .history-action{font-size:13px;font-weight:650;margin:4px 0}#hist .history-person{font-size:13px;overflow-wrap:anywhere}#hist time{display:block;font-size:11px;color:var(--muted)}
 .failure-card{padding:12px 0;border-bottom:1px solid #e8b4ac}.failure-card:last-child{border-bottom:0}.failure-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.failure-head strong{overflow-wrap:anywhere}.failure-dismiss{flex:0 0 44px;min-height:44px;border:1px solid #d9a9a3;border-radius:8px;background:#fff;color:#8b3028;font-size:24px}.failure-meta{font-size:13px;margin:4px 0}.failure-note{font-size:12px;line-height:1.5;margin:0 0 8px;color:#69433e}
+.grade-badge{display:inline-block;border-radius:4px;padding:2px 5px;font-size:11px;font-weight:750;vertical-align:middle;margin-left:4px}.grade-S{background:#efe7fa;color:#65349b}.grade-A{background:#e2edff;color:#245390}.grade-B{background:#e0f2ef;color:#21695c}.grade-C{background:#fff2d6;color:#805b19}.grade-D{background:#edf0f4;color:#566477}.grade-unknown{background:#f3f4f6;color:#727982}.master-link{display:block;text-decoration:none;color:var(--p)}
+
+#masterPanel{flex:1;min-height:0;overflow:auto;padding:18px;width:100%;max-width:1100px;margin:auto;line-height:1.55}#masterPanel h2{margin:0;font-size:20px}#masterPanel button,#masterPanel .mp-action{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:white;color:var(--p);text-decoration:none;display:inline-block}#masterPanel button:disabled{opacity:.5;cursor:default}#masterPanel input{font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;width:100%}.mp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.mp-head p{margin:4px 0}.mp-card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}.mp-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mp-summary strong{font-size:26px;display:block}.mp-toolbar,.mp-tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}.mp-toolbar input[type=search]{flex:1;min-width:180px}.mp-toolbar label{font-size:13px}.mp-toolbar input[type=checkbox]{width:auto}#masterPanel .mp-tabs button[aria-pressed=true],#masterPanel button.mp-primary{background:var(--p);color:white;border-color:var(--p)}.mp-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mp-item{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}.mp-item p{margin:5px 0;overflow-wrap:anywhere}.mp-item h2{overflow-wrap:anywhere}.mp-item-head{display:flex;justify-content:space-between;gap:10px}.mp-grade{display:inline-block;border-radius:5px;font-size:12px;padding:3px 7px;font-weight:750}.mp-S{background:#efe7fa;color:#65349b}.mp-A{background:#e2edff;color:#245390}.mp-B{background:#e0f2ef;color:#21695c}.mp-C{background:#fff2d6;color:#805b19}.mp-D,.mp-unknown{background:#edf0f4;color:#566477}.mp-stock{font-size:22px;font-weight:750;white-space:nowrap}.mp-zero{color:#a7352c}.mp-low{color:#a95510}.mp-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}.mp-actions label{font-size:12px}#masterPanel .mp-actions input{width:80px;padding:8px}#masterPanel .mp-actions button,#masterPanel .mp-actions a{font-size:13px}.mp-notice{padding:12px;border-radius:8px;background:#e8eff5;color:#36536a;margin:12px 0;font-size:13px}.mp-error{background:#fff0ed;color:#a7352c}.mp-empty{text-align:center;padding:32px 12px}.mp-queue-info{padding:10px;background:#fff5dd;border-radius:7px;font-size:13px}.mp-muted,.mp-count,#mp-updated{font-size:13px;color:var(--muted)}#mp-status{white-space:pre-wrap;min-height:24px}#mp-updated{padding:20px 0}@media(max-width:650px){.mp-rows{grid-template-columns:1fr}.mp-summary{gap:6px}.mp-summary .mp-card{padding:10px}.mp-summary strong{font-size:23px}.mp-toolbar input[type=search]{flex-basis:100%}}
 </style>
 </head>
 <body>
 <header>
   <div class="row"><div class="brand"><button id="menuBtn" class="chip" aria-label="메뉴 열기" aria-controls="menuDrawer">☰</button><b>베어링 출고관리</b></div><button id="whoBtn" class="chip"></button></div>
   <div class="row sub"><button id="stat" class="chip"></button><button id="syncBtn" class="chip">목록 새로고침</button></div>
-  <div id="adminBar"><button id="buyBtn" class="chip">구매 입고</button><button id="addBtn" class="chip">신규 품목 등록</button><button id="masterBtn" class="chip" style="display:none">구매 관리</button></div>
-<div id="offlineNotice" class="offline-note hidden"></div></header>
+  <div id="adminBar"><button id="buyBtn" class="chip">구매 입고</button><button id="addBtn" class="chip">신규 품목 등록</button></div>
+<div id="offlineNotice" class="offline-note">오프라인 화면 준비 중…</div></header>
 <dialog id="menuDrawer" class="drawer" aria-labelledby="menuTitle">
 <div class="row"><b id="menuTitle">메뉴</b><button id="menuClose" class="menu-action" style="width:auto;margin:0">닫기</button></div>
 <button id="installBtn" class="menu-action">홈 화면에 추가</button><p id="installHelp" class="muted" aria-live="polite"></p>
 <div class="menu-label">품목 분류로 찾기</div><p class="muted">번호를 모를 때 종류를 선택한 뒤 규격·위치로 좁혀보세요.</p>
-<div id="categoryMenu"></div>
+<div id="categoryMenu"></div><button id="masterLink" class="menu-action master-link hidden" type="button">최고관리자 · 등급/구매대기</button>
 </dialog>
-<main>
+<main id="workerMain">
   <section class="pane">
     <input id="q" type="search" placeholder="번호·규격 검색 (예: 6205)" autocomplete="off">
     <div id="filterRow" class="hidden"><span id="filterName"></span><button id="clearFilter">분류 해제 ×</button></div>
@@ -117,6 +120,15 @@ header{padding:14px 12px 10px}.chip{border-radius:8px;min-height:40px}
     <div id="hist" class="scroll"></div>
   </section>
 </main>
+<section id="masterPanel" class="hidden" aria-labelledby="mp-title"><div class="mp-head"><div><h2 id="mp-title">최고관리자 · 등급/구매대기</h2><p class="muted">누적 구매횟수를 기준으로 필요한 재고를 확인합니다.</p></div><button id="mp-back" type="button">현장 화면</button></div><div id="mp-status" role="status" aria-live="polite"></div><section id="mp-dashboard" class="hidden">
+<div class="mp-summary"><div class="mp-card"><span>S·A 관리품목</span><strong id="mp-saCount">0</strong></div><div class="mp-card"><span>S·A 재고 없음</span><strong id="mp-zeroCount" class="mp-zero">0</strong></div><div class="mp-card"><span>S·A 재고 부족</span><strong id="mp-lowCount" class="mp-low">0</strong></div></div>
+<div class="mp-tabs" aria-label="관리 목록"><button data-mp-view="priority" aria-pressed="true">S · A 우선관리</button><button data-mp-view="other" aria-pressed="false">B · C · D / 미분류</button><button data-mp-view="queue" aria-pressed="false">구매대기</button></div>
+<div class="mp-toolbar"><input id="mp-search" type="search" placeholder="번호 · 규격 · 위치 검색" aria-label="품목 검색"><label><input id="mp-shortOnly" type="checkbox"> 재고 없음·부족만</label><button id="mp-refresh">새로고침</button><button id="mp-exportQueue" class="hidden">구매대기 CSV</button></div>
+<p class="mp-muted">누적 구매횟수: S ≥10회 · A 5~9회 · B 3~4회 · C 1~2회 · D 0회. 미입력은 미분류입니다.</p>
+<div id="mp-queueHint" class="mp-notice hidden">구매대기는 IMK 장바구니와 별개입니다. 아이마켓 카트 준비를 눌러 품목코드로 검색하세요. 구매 PC에 카트 도우미를 설치하면 가격과 수량을 확인하고 담을 수 있습니다. 검토완료·취소는 재고를 바꾸지 않습니다.</div>
+<p id="mp-count" class="mp-count"></p><div id="mp-rows" class="mp-rows"></div>
+<footer id="mp-updated"></footer>
+</section></section>
 
 <!-- 출고/반납 -->
 <div id="sheet" class="overlay hidden">
@@ -143,7 +155,7 @@ header{padding:14px 12px 10px}.chip{border-radius:8px;min-height:40px}
     <div id="buyQtyWrap" class="hidden">
       <div class="lb">2. 몇 개 입고되었나요?</div>
       <div class="qty"><button id="buyMinus">−</button><input id="buyQty" type="number" inputmode="numeric" min="1" value="1"><button id="buyPlus">＋</button></div>
-      <input id="buyMemo" class="f" placeholder="비고 (선택, 예: 구매처)">
+      <label class="lb" for="buyDate">3. 구매일</label><input id="buyDate" class="f" type="date" required><div class="muted" style="margin-bottom:10px">입고 수량과 관계없이 이 구매 입고는 구매횟수 1회로 기록됩니다.</div><input id="buyMemo" class="f" placeholder="비고 (선택, 예: 구매처)">
     </div>
     <div class="btns"><button id="buyCancel" class="btn gray">닫기</button><button id="buyOk" class="btn in" disabled>입고 확인</button></div>
   </div>
@@ -191,9 +203,8 @@ header{padding:14px 12px 10px}.chip{border-radius:8px;min-height:40px}
 
 <script>
 // ▼ Apps Script 웹앱 배포 후 나오는 URL을 여기에 붙여넣으세요
-const API_URL = 'https://script.google.com/macros/s/AKfycbzImLopWKF6a8XvdHv8uCVjLYbFaGtD2OcKNEwUpOaDWa85uCLbhXgNDqAj0x7AYNNR/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxRHvicONvIlxnjTudbnfHnkSFSrq8eFGUXM9VEmPUWtTte7J5fA-LVKoFOZ8fdhuy9/exec';
 const CONFIGURED = API_URL.startsWith('https://');
-try{if(CONFIGURED)localStorage.setItem('br_api_url',API_URL);}catch(e){} // 구매 관리(master.html)가 같은 서버 주소를 쓰도록 공유
 
 // 품목 종류 = 품목코드 접두어 (Code.gs 의 CATS 와 같게 유지)
 const CATS = [
@@ -214,24 +225,7 @@ const uuid=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()
 const p2=n=>String(n).padStart(2,'0');
 const nowStr=()=>{const d=new Date();return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`};
 function fetchT(u,o={},ms=20000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t));}
-const post=(obj,ms)=>fetchT(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)},ms).then(async r=>{
-  const t=await r.text();
-  try{return JSON.parse(t);}
-  catch(_){const er=new Error('NONJSON');er.kind='NONJSON';er.status=r.status;er.snippet=t.replace(/<(script|style)[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,140);throw er;}
-});
-// 실패 원인을 사람이 알아볼 수 있게 풀어 쓰기 (PIN 값은 절대 포함하지 않음)
-function errShort(e){
-  if(e&&e.kind==='NONJSON')return '서버가 오류 화면을 보냄';
-  if(e&&e.name==='AbortError')return '서버 응답 시간 초과';
-  if(e&&e.name==='TypeError')return '서버에 연결하지 못함';
-  return '기기 처리 오류';
-}
-function errDetail(e){
-  if(e&&e.kind==='NONJSON')return '서버가 데이터가 아닌 화면을 돌려줬습니다 (HTTP '+e.status+(e.snippet?' · "'+e.snippet+'"':'')+'). 인터넷 문제가 아니라 Apps Script 배포·권한·코드 오류일 가능성이 큽니다. 위 문구를 관리자에게 알려주세요.';
-  if(e&&e.name==='AbortError')return '서버가 40초 안에 응답하지 않았습니다. 신호가 약하거나 서버가 느립니다. 잠시 후 다시 시도해주세요.';
-  if(e&&e.name==='TypeError')return '서버에 연결하지 못했습니다 ('+(e.message||'Failed to fetch')+'). 인터넷 연결과, 앱에 적힌 서버 주소가 현재 배포 주소와 같은지 확인해주세요.';
-  return '처리 중 오류가 났습니다 ('+((e&&e.name)||'Error')+': '+String((e&&e.message)||'').slice(0,100)+').';
-}
+const post=(obj,ms)=>fetchT(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj)},ms).then(r=>r.json());
 
 let items=load(LS.items,[]), queue=load(LS.queue,[]), hist=load(LS.hist,[]);
 let name=load(LS.name,''), pin=load(LS.pin,''), role=load(LS.role,'field');
@@ -240,8 +234,15 @@ let authorized=!!pin && load('br_verified_pin','')===pin, fetching=false, offlin
 let failed=load('br_failed',[]);
 let category='', installPrompt=null;
 let sharedHist=load('br_shared_hist',[]),historyAt=load('br_shared_hist_at',0),historyIssue='';
-const stockClass=n=>n<=0?'low':n<=4?'warn':'';
-const stockLabel=n=>n<=0?'재고 없음':n<=4?'재고 부족':'';
+const stockClass=(n,min=4)=>n<=0?'low':n<=min?'warn':'';
+const stockLabel=(n,min=4)=>n<=0?'재고 없음':n<=min?'재고 부족':'';
+function gradeBadge(g){const known=['S','A','B','C','D'].includes(g);return '<span class="grade-badge grade-'+(known?g:'unknown')+'">'+(known?g:'미분류')+'</span>';}
+function displayTime(value){
+ const s=String(value||'');if(!/T.*(?:Z|[+-]\d{2}:?\d{2})$/.test(s))return s;
+ const d=new Date(s);if(!Number.isFinite(d.getTime()))return s;
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(d).map(x=>[x.type,x.value]));
+ return p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute+':'+p.second;
+}
 
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800);}
 function pending(code){return queue.filter(r=>r.code===code).reduce((a,r)=>a+(r.type==='출고'?-r.qty:r.qty),0);}
@@ -257,7 +258,7 @@ function searchItems(q){
   return items.filter(i=>{const h=norm(i.c+i.n+i.s+i.l);return ts.every(t=>h.includes(t));});
 }
 const itemBtn=(i,withCat)=>{const s=stockOf(i),c=catOf(i.c);
-  return `<button class="item" data-c="${esc(i.c)}"><span><b>${esc(i.n)}</b><br><span class="muted">${c?esc(c.n)+' · ':''}${esc(i.c)}${i.s?' · '+esc(i.s):''}${i.l?' · '+esc(i.l):''}</span></span><span class="stock ${stockClass(s)}">${s}<small>${stockLabel(s)}</small></span></button>`;};
+  return `<button class="item" data-c="${esc(i.c)}"><span><b>${esc(i.n)}</b>${gradeBadge(i.grade)}<br><span class="muted">${c?esc(c.n)+' · ':''}${esc(i.c)}${i.s?' · '+esc(i.s):''}${i.l?' · '+esc(i.l):''}</span></span><span class="stock ${stockClass(s,i.min)}">${s}<small>${stockLabel(s,i.min)}</small></span></button>`;};
 
 function renderList(){
   if(!authorized){$('listTitle').textContent='PIN 확인 후 이용해주세요.';$('list').innerHTML='';return;}
@@ -283,9 +284,10 @@ function renderList(){
   $('list').scrollTop=st;
 }
 function renderStatus(){
-  $('whoBtn').textContent='👤 '+(name||'이름 설정')+(role==='master'?' (마스터)':role==='admin'?' (관리자)':'');
-  $('adminBar').style.display=authorized&&(role==='admin'||role==='master')?'flex':'none';
-  $('masterBtn').style.display=role==='master'?'':'none';
+  if(window.masterPanel)window.masterPanel.guard();
+  $('masterLink').classList.toggle('hidden',!authorized||role!=='master');
+  $('whoBtn').textContent='👤 '+(name||'이름 설정')+(role==='master'?' (최고관리자)':role==='admin'?' (관리자)':'');
+  $('adminBar').style.display=authorized&&['admin','master'].includes(role)?'flex':'none';
   $('stat').className='chip '+(failed.length?'status-error':queue.length?'status-wait':'status-ok');
   $('stat').textContent=failed.length?'확인 필요 '+failed.length+'건 · 대기 '+queue.length+'건':queue.length?'전송 대기 '+queue.length+'건':'서버 저장 완료 · 대기 0건';
   if(!authorized){$('stat').textContent='PIN 확인 필요';$('stat').className='chip status-error';}
@@ -302,7 +304,7 @@ function renderHist(){
  if(!authorized){$('hist').innerHTML='';$('historyNote').textContent='PIN 확인 후 표시됩니다.';return;}
  const at=historyAt?new Date(historyAt):null;
  $('historyNote').textContent=historyIssue||(at?'전체 작업자 · '+p2(at.getHours())+':'+p2(at.getMinutes())+' 확인 · 화면 사용 중 약 1분 간격 갱신':'전체 작업자 · 이력 확인 중');
- $('hist').innerHTML=sharedHist.map(r=>'<article class="h"><div class="n">'+esc(r.n)+'</div><div class="history-action '+(r.type==='출고'?'tag-out':'tag-in')+'">'+esc(r.type==='입고'?'구매입고':r.type)+' '+esc(r.qty)+'개</div><div class="history-person">'+esc(r.w||'이름 미기록')+'</div>'+(String(r.equip||'').trim()?'<div class="history-person">설비/용도: '+esc(r.equip)+'</div>':'')+'<time>'+esc(r.ts)+'</time></article>').join('')||'<div class="empty-hint">'+(historyAt?'저장된 사용 이력이 없습니다.':'서버 이력을 확인해주세요.')+'</div>';
+ $('hist').innerHTML=sharedHist.map(r=>'<article class="h"><div class="n">'+esc(r.n)+'</div><div class="history-action '+(r.type==='출고'?'tag-out':'tag-in')+'">'+esc(r.type==='입고'?'구매입고':r.type)+' '+esc(r.qty)+'개</div><div class="history-person">'+esc(r.w||'이름 미기록')+'</div>'+(String(r.equip||'').trim()?'<div class="history-person">설비/용도: '+esc(r.equip)+'</div>':'')+(r.type==='입고'&&r.purchaseDate?'<div class="history-person">구매일: '+esc(r.purchaseDate)+'</div>':'')+'<time>'+esc(displayTime(r.ts))+'</time></article>').join('')||'<div class="empty-hint">'+(historyAt?'저장된 사용 이력이 없습니다.':'서버 이력을 확인해주세요.')+'</div>';
 }
 
 function renderAll(){renderList();renderStatus();renderHist();}
@@ -350,7 +352,7 @@ function openSheet(it){
   $('sName').textContent=it.n;
   const c=catOf(it.c);
   $('sSub').textContent=`${c?c.n+' · ':''}${it.s||''}${it.l?' · 위치 '+it.l:''} · 현재 재고 ${stockOf(it)}`;
-  $('sSub').innerHTML=esc($('sSub').textContent)+' <span class="stock stock-detail '+stockClass(stockOf(it))+'">'+stockLabel(stockOf(it))+'</span>';
+  $('sSub').innerHTML=esc($('sSub').textContent)+' <span class="stock stock-detail '+stockClass(stockOf(it),it.min)+'">'+stockLabel(stockOf(it),it.min)+'</span>';
   $('qty').value=1;$('equip').value='';$('memo').value='';
   $('equipList').innerHTML=load(LS.equips,[]).map(e=>`<option value="${esc(e)}">`).join('');
   $('sheet').classList.remove('hidden');
@@ -368,7 +370,10 @@ function submit(){
 }
 
 // ---------- 베어링 구매(입고) : 관리자 ----------
+function koreaToday(){const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));return parts.year+'-'+parts.month+'-'+parts.day;}
+function validPurchaseDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const date=new Date(value+'T00:00:00Z');return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value&&value<=koreaToday();}
 function openBuy(){
+  $('buyDate').value=koreaToday();$('buyDate').max=koreaToday();
   buySel=null;$('buyQ').value='';$('buyMemo').value='';$('buyQty').value=1;
   renderBuy();$('buy').classList.remove('hidden');
   setTimeout(()=>$('buyQ').focus(),60);
@@ -394,7 +399,8 @@ function submitBuy(){
   const qty=Number($('buyQty').value);
   if(!Number.isSafeInteger(qty)||qty<1||qty>100000){showError('수량 확인','수량은 1~100000의 정수로 입력해주세요.');return;}
   if(!name){openSetup();return;}
-  const rec={id:uuid(),ts:nowStr(),code:buySel.c,name:buySel.n,type:'입고',qty,worker:name,equip:'',memo:$('buyMemo').value.trim()||'구매 입고'};
+  const purchaseDate=$('buyDate').value;if(!validPurchaseDate(purchaseDate)){showError('구매일 확인','오늘 또는 이전의 올바른 구매일을 입력해주세요.');return;}
+  const rec={id:uuid(),ts:nowStr(),code:buySel.c,name:buySel.n,type:'입고',qty,worker:name,equip:'',memo:$('buyMemo').value.trim()||'구매 입고',purchaseDate};
   if(enqueue(rec))closeBuy();
 }
 
@@ -447,7 +453,7 @@ async function fetchItems(manual){
  if(!CONFIGURED||!authorized||flushing||fetching)return;
  fetching=true;
  try{const d=await post({pin,action:'items'});if(d.ok){acceptHistory(d);items=d.items;save(LS.items,items);save(LS.itemsAt,Date.now());role=d.role||'field';save(LS.role,role);if(manual)toast('서버 재고를 확인했습니다');}else if(d.error==='PIN'){authorized=false;showError('접근 실패','PIN이 없거나 맞지 않습니다. PIN을 다시 입력해주세요.');openSetup();}}
- catch(e){historyIssue='연결 확인 필요 · 마지막 조회 이력';if(manual)toast(errShort(e)+' · 마지막 확인 재고 표시');}
+ catch(e){historyIssue='연결 확인 필요 · 마지막 조회 이력';if(manual)toast('연결 또는 기기 저장 실패 · 마지막 확인 재고 표시');}
  finally{fetching=false;renderAll();}
 }
 async function flush(manual){
@@ -468,7 +474,7 @@ async function flush(manual){
  if(authorized)await fetchItems(false);
 }
 function openSetup(){
- if(queue.length||flushing||fetching){toast('전송 대기 기록과 진행 중 처리를 완료한 뒤 전환해주세요.');return;}
+ if(authorized&&(queue.length||flushing||fetching)){toast('전송 대기 기록과 진행 중 처리를 완료한 뒤 전환해주세요.');return;}
  $('nameIn').value=name;$('pinIn').value='';$('setupCancel').style.display=authorized?'':'none';$('setup').classList.remove('hidden');
 }
 async function saveSetup(){
@@ -477,27 +483,10 @@ async function saveSetup(){
  if(!np){showError('접근 실패','PIN은 필수입니다. PIN을 입력해주세요.');return;}
  if(flushing||fetching){toast('처리 중입니다. 잠시 후 다시 시도해주세요.');return;}
  $('setupOk').disabled=true;
- try{
-  // 1) 서버에서 PIN 확인 (여기서 실패하면 연결 문제이거나 서버 오류)
-  let d;
-  try{d=await post({pin:np,action:'items'},40000);}
-  catch(e){showError('서버 확인 실패',errDetail(e));return;}
-  if(!d||!d.ok){
-   if(d&&d.error==='PIN')showError('접근 실패','PIN이 맞지 않습니다. 관리자에게 문의해주세요.');
-   else showError('서버 오류',(d&&(d.msg||d.error))?String(d.msg||d.error).slice(0,200):'서버가 올바른 응답을 주지 않았습니다.');
-   return;
-  }
-  // 2) 이 기기에 저장 (여기서 실패하면 브라우저가 저장을 막은 것)
-  try{save(LS.name,n);save(LS.pin,np);save('br_verified_pin',np);}
-  catch(e){showError('기기 저장 실패','PIN은 맞지만 이 브라우저가 저장을 막고 있습니다 ('+((e&&e.name)||'Error')+'). 카카오톡·메신저 안의 브라우저라면 Chrome(또는 Safari)에서 열고, 시크릿 모드라면 일반 창에서 다시 시도해주세요.');return;}
-  name=n;pin=np;authorized=true;role=d.role||'field';
-  try{acceptHistory(d);items=Array.isArray(d.items)?d.items:[];save(LS.role,role);save(LS.items,items);save(LS.itemsAt,Date.now());}
-  catch(e){toast('PIN 확인은 끝났지만 재고 목록을 이 기기에 저장하지 못했습니다');}
-  $('setup').classList.add('hidden');
-  try{renderAll();}catch(e){console.error('renderAll',e&&e.name);}
-  toast(role==='master'?'마스터로 접속했습니다 · 구매 관리 버튼이 보입니다':role==='admin'?'관리자로 접속했습니다':'접속했습니다');
-  try{await flush();}catch(e){}
- }finally{$('setupOk').disabled=false;}
+ try{const d=await post({pin:np,action:'items'});if(!d.ok){showError('접근 실패','PIN이 맞지 않습니다. 관리자에게 문의해주세요.');return;}
+ save(LS.name,n);save(LS.pin,np);save('br_verified_pin',np);name=n;pin=np;authorized=true;role=d.role||'field';acceptHistory(d);items=d.items;save(LS.role,role);save(LS.items,items);save(LS.itemsAt,Date.now());$('setup').classList.add('hidden');renderAll();await flush();
+ }catch(e){showError('접근 확인 실패','최초 PIN 확인에는 인터넷과 기기 저장이 필요합니다. 연결 상태를 확인해주세요.');}
+ finally{$('setupOk').disabled=false;}
 }
 
 function selectCategory(p){
@@ -514,6 +503,64 @@ async function installApp(){
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  $('installHelp').textContent=ios?'Safari에서 이 페이지 열기 → 공유 → 홈 화면에 추가 → 추가를 눌러주세요.':'브라우저 메뉴(⋮ 또는 …) → 홈 화면에 추가 또는 앱 설치를 선택하세요. 메뉴가 없으면 Chrome 또는 Edge에서 이 주소를 열어주세요.';
 }
+
+// Same-page master view. Its server data is never taken from the worker's cached role alone.
+window.masterPanel=(()=>{
+ let items=[],requests=[],view='priority',busy=false,verified=false,opened=false,generation=0;
+ function canUse(){return opened&&verified&&authorized&&role==='master';}
+ function close(){generation++;opened=false;verified=false;busy=false;items=[];requests=[];$('mp-rows').innerHTML='';$('mp-dashboard').classList.add('hidden');$('masterPanel').classList.add('hidden');$('workerMain').classList.remove('hidden');$('masterLink').focus();}
+ function guard(){if(opened&&(!authorized||role!=='master'))close();}
+ async function open(){if(!authorized||role!=='master'){showError('접근 실패','최고관리자 PIN으로 로그인해주세요.');return;}if(opened)close();generation++;opened=true;verified=false;items=[];requests=[];$('menuDrawer').close();$('mp-dashboard').classList.add('hidden');$('masterPanel').classList.remove('hidden');$('workerMain').classList.add('hidden');await refresh();}
+function timeText(value){const s=String(value||'');if(!/T.*(?:Z|[+-]\d{2}:?\d{2})$/.test(s))return s;const d=new Date(s);if(!isFinite(d))return s;return new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'short',timeStyle:'medium',hourCycle:'h23'}).format(d);}
+function status(message,error=false){$('mp-status').textContent=message;$('mp-status').className=error?'mp-notice mp-error':'mp-muted';}
+function safeUrl(url){try{const u=new URL(url);return u.protocol==='https:'&&(u.hostname==='imkmall.com'||u.hostname.endsWith('.imkmall.com'))&&!u.username&&!u.password?u.href:'';}catch(e){return '';}}
+async function api(data){
+ if(!authorized||role!=='master')throw Error('최고관리자 권한이 필요합니다.');
+ const requestPin=pin,token=generation;
+ const d=await post({pin:requestPin,...data},45000);
+ if(token!==generation||pin!==requestPin||!authorized||role!=='master')throw Error('로그인 상태가 변경되었습니다. 관리 화면을 다시 열어주세요.');
+ if(!d.ok){if(d.error==='PIN'||d.error==='FORBIDDEN'){verified=false;items=[];requests=[];$('mp-dashboard').classList.add('hidden');}throw Error(d.msg||'최고관리자 PIN과 서버 설정을 확인해주세요.');}
+ return d;
+}
+function activeFor(code){return requests.find(r=>r.code===code&&r.status==='구매대기');}
+function imkUrl(code,request){
+
+
+ const url=new URL('https://www.imkmall.com/by/orders/purchasing-request/pr-catalog-list');
+ url.search=new URLSearchParams({schRng:'O',keyword:code,esySchs:code,searchYn:'Y'});
+ if(request)url.hash=new URLSearchParams({bearingRequest:request.id,qty:String(request.qty)});
+ return url.href;
+}
+function productButtons(i){
+ const code=String(i.imkCode||'').trim(), request=activeFor(i.c);
+ if(!/^\d+$/.test(code))return '<span class="mp-muted">시트의 IMK 품목코드를 확인해주세요.</span>';
+ return '<button data-mp-copy="'+esc(i.c)+'">IMK '+esc(code)+' 복사</button><a class="mp-action" target="_blank" rel="noopener noreferrer" href="'+esc(imkUrl(code,request))+'">'+(request?'아이마켓 카트 준비':'IMK 품목 조회')+'</a>';
+}
+function render(){
+ if(!canUse())return;
+ const sa=items.filter(i=>['S','A'].includes(i.grade));$('mp-saCount').textContent=sa.length;$('mp-zeroCount').textContent=sa.filter(i=>i.k===0).length;$('mp-lowCount').textContent=sa.filter(i=>i.k>0&&i.low).length;
+ $('masterPanel').querySelectorAll('[data-mp-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mpView===view)));
+ $('mp-queueHint').classList.toggle('hidden',view!=='queue');$('mp-exportQueue').classList.toggle('hidden',view!=='queue');
+ const query=$('mp-search').value.trim().toLowerCase();
+ const matches=i=>(i.c+' '+i.n+' '+i.s+' '+i.l).toLowerCase().includes(query)&&(!$('mp-shortOnly').checked||i.k===0||i.low);
+ const rank=i=>i.k===0?0:i.low?1:2;
+ const data=items.filter(i=>(view==='queue'?!!activeFor(i.c):view==='priority'?['S','A'].includes(i.grade):!['S','A'].includes(i.grade))&&matches(i)).sort((a,b)=>rank(a)-rank(b)||String(a.grade).localeCompare(String(b.grade))||a.c.localeCompare(b.c,'en',{numeric:true}));
+ $('mp-count').textContent=data.length+'종 표시';
+ $('mp-rows').innerHTML=data.map(i=>{const r=activeFor(i.c),grade=['S','A','B','C','D'].includes(i.grade)?'mp-'+i.grade:'mp-unknown';return '<article class="mp-item"><div class="mp-item-head"><div><span class="mp-grade '+grade+'">'+esc(i.grade||'미분류')+'</span><h2>'+esc(i.n)+'</h2></div><div class="mp-stock '+(i.k===0?'mp-zero':i.low?'mp-low':'')+'">'+esc(i.k)+'개</div></div><p class="mp-muted">'+esc(i.c)+' · '+esc(i.s)+' · '+esc(i.l)+'</p><p class="mp-muted">구매 '+(i.count===null||i.count===undefined?'횟수 미입력':esc(i.count)+'회')+' · 부족기준 '+esc(i.min)+'개 이하</p>'+(r?'<div class="mp-queue-info">구매대기 '+esc(r.qty)+'개 · '+esc(r.worker)+'<br>'+esc(timeText(r.createdAt))+'</div>':'')+'<div class="mp-actions">'+(!r?'<label>구매 수량 <input id="mp-qty-'+esc(i.c)+'" type="number" min="1" max="100000" step="1" value="1" inputmode="numeric"></label><button class="mp-primary" data-mp-queue="'+esc(i.c)+'">구매대기 추가</button>':'<button data-mp-status="검토완료" data-mp-id="'+esc(r.id)+'">검토완료</button><button data-mp-status="취소" data-mp-id="'+esc(r.id)+'">대기 취소</button>')+'</div><div class="mp-actions">'+productButtons(i)+'</div></article>';}).join('')||'<div class="mp-card mp-empty">해당 조건의 품목이 없습니다.</div>';
+ setDisabled(busy);
+}
+function setDisabled(value){$('mp-refresh').disabled=value;$('masterPanel').querySelectorAll('[data-mp-queue],[data-mp-status]').forEach(b=>b.disabled=value||!canUse());}
+async function refresh(){if(busy||!authorized||role!=='master'||!opened)return;const token=generation;busy=true;setDisabled(true);status('최신 재고를 확인하고 있습니다…');try{const d=await api({action:'masterData'});if(d.role!=='master')throw Error('최고관리자만 사용할 수 있습니다.');if(token!==generation)return;verified=true;items=d.items||[];requests=d.requests||[];$('mp-dashboard').classList.remove('hidden');$('mp-updated').textContent='마지막 조회 '+timeText(d.at)+' · 재고는 새로고침 시 갱신됩니다.';render();status('');}catch(e){if(token===generation)status(e.name==='AbortError'?'응답 확인에 시간이 걸립니다. 잠시 후 새로고침해주세요.':e.message,true);}finally{if(token===generation){busy=false;setDisabled(false);}}}
+async function mutate(data){if(busy||!canUse())return;const token=generation;busy=true;setDisabled(true);let succeeded=false;try{const d=await api(data);if(token!==generation)return;status(d.existing?'이미 구매대기에 있는 품목입니다.':'구매대기 목록을 저장했습니다.');succeeded=true;if(data.action==='purchaseQueue' && !d.existing && d.request){const item=items.find(i=>i.c===data.code);if(item && /^\d+$/.test(item.imkCode)){location.assign(imkUrl(item.imkCode,d.request));return;}}}catch(e){if(token===generation)status(e.name==='AbortError'?'처리 결과를 확인하지 못했습니다. 새로고침 후 대기 목록을 확인해주세요.':e.message,true);}finally{if(token===generation){busy=false;setDisabled(false);}}if(succeeded&&token===generation)await refresh();}
+function csvCell(v){let s=String(v??'');if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function exportQueue(){if(!canUse())return;const lines=[['품목코드','번호','규격','등급','현재재고','구매대기수량','상품URL']];requests.filter(r=>r.status==='구매대기').forEach(r=>{const i=items.find(x=>x.c===r.code);if(i)lines.push([i.c,i.n,i.s,i.grade,i.k,r.qty,safeUrl(i.productUrl)]);});const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='베어링_구매대기.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+
+$('masterLink').onclick=open;$('mp-back').onclick=close;$('mp-refresh').onclick=refresh;$('mp-search').oninput=render;$('mp-shortOnly').onchange=render;$('mp-exportQueue').onclick=exportQueue;
+$('masterPanel').querySelectorAll('[data-mp-view]').forEach(b=>b.onclick=()=>{view=b.dataset.mpView;render();});
+$('mp-rows').onclick=async e=>{if(!canUse())return;const q=e.target.closest('[data-mp-queue]'),s=e.target.closest('[data-mp-status]'),c=e.target.closest('[data-mp-copy]');if(q){const qty=Number($('mp-qty-'+q.dataset.mpQueue).value);if(!Number.isSafeInteger(qty)||qty<1||qty>100000){status('구매 수량은 1~100000의 정수로 입력해주세요.',true);return;}await mutate({action:'purchaseQueue',code:q.dataset.mpQueue,qty,worker:name});}else if(s){await mutate({action:'purchaseStatus',id:s.dataset.mpId,status:s.dataset.mpStatus});}else if(c){const item=items.find(i=>i.c===c.dataset.mpCopy);if(item)try{await navigator.clipboard.writeText(item.imkCode);status('검색어를 복사했습니다. IMK몰 검색창에 붙여넣어주세요.');}catch(err){status('IMK 품목코드: '+item.imkCode);}}};
+ return {open,close,guard,refresh};
+})();
+
 // ---------- 이벤트 ----------
 $('menuBtn').onclick=openMenu;$('menuClose').onclick=()=>$('menuDrawer').close();
 $('categoryMenu').onclick=e=>{const b=e.target.closest('[data-cat]');if(b)selectCategory(b.dataset.cat);};
@@ -542,7 +589,6 @@ $('buyCancel').onclick=closeBuy;
 $('buyOk').onclick=submitBuy;
 
 $('addBtn').onclick=openAdd;
-$('masterBtn').onclick=()=>{location.href='./master.html';};
 $('addCat').onchange=onCat;
 $('addCancel').onclick=()=>$('add').classList.add('hidden');
 $('addOk').onclick=submitAdd;
@@ -561,17 +607,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 queue.forEach(r=>{if(!hist.some(h=>h.id===r.id))hist.unshift({id:r.id,c:r.code,ts:r.ts||'',n:r.name||r.code,type:r.type,qty:r.qty,st:'대기'});});
 renderAll();
 if(!name||!authorized)openSetup();else flush();
-// 안내 문구: 평소에는 아무 것도 보이지 않고, 인터넷이 끊겼을 때만 표시합니다. (오프라인 화면 준비 상태는 화면에 표시하지 않음)
-(function(){
- const n=$('offlineNotice');
- const sync=()=>{
-  if(navigator.onLine===false){n.textContent='인터넷 연결 없음 · 입력한 내용은 이 폰에 저장되고, 연결되면 자동으로 전송됩니다.';n.className='offline-note status-wait';}
-  else{n.textContent='';n.className='offline-note hidden';}
- };
- window.addEventListener('online',sync);window.addEventListener('offline',sync);
- if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('sw register failed',e));}
- sync();
-})();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offlineNotice').textContent='오프라인 화면 준비됨 · 최초 PIN 확인은 인터넷 필요';}).catch(()=>{$('offlineNotice').textContent='오프라인 준비 실패 · 인터넷 연결 상태에서 사용하고 관리자에게 문의해주세요.';$('offlineNotice').className='status-error offline-note';});setTimeout(()=>{if(!$('offlineNotice').textContent.includes('준비됨')&&!$('offlineNotice').textContent.includes('실패'))$('offlineNotice').textContent='오프라인 준비 확인 중 · 연결 상태를 확인해주세요.';},12000);}else{$('offlineNotice').textContent='오프라인 기능 미지원 · 인터넷 연결 필요';}
 </script>
 </body>
 </html>
