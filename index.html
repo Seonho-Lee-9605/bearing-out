@@ -121,7 +121,7 @@ header{padding:14px 12px 10px}.chip{border-radius:8px;min-height:40px}
   </section>
 </main>
 <section id="masterPanel" class="hidden" aria-labelledby="mp-title"><div class="mp-head"><div><h2 id="mp-title">최고관리자 · 등급/구매대기</h2><p class="muted">누적 구매횟수를 기준으로 필요한 재고를 확인합니다.</p></div><button id="mp-back" type="button">현장 화면</button></div><div id="mp-status" role="status" aria-live="polite"></div><section id="mp-dashboard" class="hidden">
-<div class="mp-summary"><div class="mp-card"><span>S·A 관리품목</span><strong id="mp-saCount">0</strong></div><div class="mp-card"><span>S·A 재고 없음</span><strong id="mp-zeroCount" class="mp-zero">0</strong></div><div class="mp-card"><span>S·A 재고 부족</span><strong id="mp-lowCount" class="mp-low">0</strong></div></div>
+<div class="mp-summary"><div class="mp-card"><span>S·A 관리품목</span><strong id="mp-saCount">0</strong></div><div class="mp-card"><span>S·A 재고 0인 품목</span><strong id="mp-zeroCount" class="mp-zero">0</strong></div><div class="mp-card"><span>S·A 재고 부족 품목</span><strong id="mp-lowCount" class="mp-low">0</strong></div></div>
 <div class="mp-tabs" aria-label="관리 목록"><button data-mp-view="priority" aria-pressed="true">S · A 우선관리</button><button data-mp-view="other" aria-pressed="false">B · C · D / 미분류</button><button data-mp-view="queue" aria-pressed="false">구매대기</button></div>
 <div class="mp-toolbar"><input id="mp-search" type="search" placeholder="번호 · 규격 · 위치 검색" aria-label="품목 검색"><label><input id="mp-shortOnly" type="checkbox"> 재고 없음·부족만</label><button id="mp-refresh">새로고침</button><button id="mp-exportQueue" class="hidden">구매대기 CSV</button></div>
 <p class="mp-muted">누적 구매횟수: S ≥10회 · A 5~9회 · B 3~4회 · C 1~2회 · D 0회. 미입력은 미분류입니다.</p>
@@ -203,7 +203,7 @@ header{padding:14px 12px 10px}.chip{border-radius:8px;min-height:40px}
 
 <script>
 // ▼ Apps Script 웹앱 배포 후 나오는 URL을 여기에 붙여넣으세요
-const API_URL = 'https://script.google.com/macros/s/AKfycbzImLopWKF6a8XvdHv8uCVjLYbFaGtD2OcKNEwUpOaDWa85uCLbhXgNDqAj0x7AYNNR/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxRHvicONvIlxnjTudbnfHnkSFSrq8eFGUXM9VEmPUWtTte7J5fA-LVKoFOZ8fdhuy9/exec';
 const CONFIGURED = API_URL.startsWith('https://');
 
 // 품목 종류 = 품목코드 접두어 (Code.gs 의 CATS 와 같게 유지)
@@ -234,8 +234,8 @@ let authorized=!!pin && load('br_verified_pin','')===pin, fetching=false, offlin
 let failed=load('br_failed',[]);
 let category='', installPrompt=null;
 let sharedHist=load('br_shared_hist',[]),historyAt=load('br_shared_hist_at',0),historyIssue='';
-const stockClass=(n,min=4)=>n<=0?'low':n<=min?'warn':'';
-const stockLabel=(n,min=4)=>n<=0?'재고 없음':n<=min?'재고 부족':'';
+const stockClass=(n,min=4)=>!Number.isInteger(n)?'':n<=0?'low':n<=min?'warn':'';
+const stockLabel=(n,min=4)=>!Number.isInteger(n)?'':n<=0?'재고 없음':n<=min?'재고 부족':'';
 function gradeBadge(g){const known=['S','A','B','C','D'].includes(g);return '<span class="grade-badge grade-'+(known?g:'unknown')+'">'+(known?g:'미분류')+'</span>';}
 function displayTime(value){
  const s=String(value||'');if(!/T.*(?:Z|[+-]\d{2}:?\d{2})$/.test(s))return s;
@@ -246,7 +246,7 @@ function displayTime(value){
 
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800);}
 function pending(code){return queue.filter(r=>r.code===code).reduce((a,r)=>a+(r.type==='출고'?-r.qty:r.qty),0);}
-function stockOf(it){return (isFinite(it.k)?Number(it.k):0); /* 서버 확인 재고, 미전송 별도 */}
+function stockOf(it){return Number.isSafeInteger(it.k) && it.k>=0 ? it.k : "확인 필요"; /* 서버 확인 재고, 미전송 별도 */}
 function catOf(code){const m=/^([A-Za-z]+)-/.exec(code||'');const p=m?m[1].toUpperCase():'';return CATS.find(c=>c.p===p);}
 function nextCode(p){
   let max=0;
@@ -538,7 +538,7 @@ function productButtons(i){
 }
 function render(){
  if(!canUse())return;
- const sa=items.filter(i=>['S','A'].includes(i.grade));$('mp-saCount').textContent=sa.length;$('mp-zeroCount').textContent=sa.filter(i=>i.k===0).length;$('mp-lowCount').textContent=sa.filter(i=>i.k>0&&i.low).length;
+ const sa=items.filter(i=>['S','A'].includes(i.grade));$('mp-saCount').textContent=sa.length+'종';$('mp-zeroCount').textContent=sa.filter(i=>i.k===0).length+'종';$('mp-lowCount').textContent=sa.filter(i=>i.k>0&&i.low).length+'종';
  $('masterPanel').querySelectorAll('[data-mp-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mpView===view)));
  $('mp-queueHint').classList.toggle('hidden',view!=='queue');$('mp-exportQueue').classList.toggle('hidden',view!=='queue');
  const query=$('mp-search').value.trim().toLowerCase();
@@ -546,7 +546,7 @@ function render(){
  const rank=i=>i.k===0?0:i.low?1:2;
  const data=items.filter(i=>(view==='queue'?!!activeFor(i.c):view==='priority'?['S','A'].includes(i.grade):!['S','A'].includes(i.grade))&&matches(i)).sort((a,b)=>rank(a)-rank(b)||String(a.grade).localeCompare(String(b.grade))||a.c.localeCompare(b.c,'en',{numeric:true}));
  $('mp-count').textContent=data.length+'종 표시';
- $('mp-rows').innerHTML=data.map(i=>{const r=activeFor(i.c),grade=['S','A','B','C','D'].includes(i.grade)?'mp-'+i.grade:'mp-unknown';return '<article class="mp-item"><div class="mp-item-head"><div><span class="mp-grade '+grade+'">'+esc(i.grade||'미분류')+'</span><h2>'+esc(i.n)+'</h2></div><div class="mp-stock '+(i.k===0?'mp-zero':i.low?'mp-low':'')+'">'+esc(i.k)+'개</div></div><p class="mp-muted">'+esc(i.c)+' · '+esc(i.s)+' · '+esc(i.l)+'</p><p class="mp-muted">구매 '+(i.count===null||i.count===undefined?'횟수 미입력':esc(i.count)+'회')+' · 부족기준 '+esc(i.min)+'개 이하</p>'+(r?'<div class="mp-queue-info">구매대기 '+esc(r.qty)+'개 · '+esc(r.worker)+'<br>'+esc(timeText(r.createdAt))+'</div>':'')+'<div class="mp-actions">'+(!r?'<label>구매 수량 <input id="mp-qty-'+esc(i.c)+'" type="number" min="1" max="100000" step="1" value="1" inputmode="numeric"></label><button class="mp-primary" data-mp-queue="'+esc(i.c)+'">구매대기 추가</button>':'<button data-mp-status="검토완료" data-mp-id="'+esc(r.id)+'">검토완료</button><button data-mp-status="취소" data-mp-id="'+esc(r.id)+'">대기 취소</button>')+'</div><div class="mp-actions">'+productButtons(i)+'</div></article>';}).join('')||'<div class="mp-card mp-empty">해당 조건의 품목이 없습니다.</div>';
+ $('mp-rows').innerHTML=data.map(i=>{const r=activeFor(i.c),grade=['S','A','B','C','D'].includes(i.grade)?'mp-'+i.grade:'mp-unknown';return '<article class="mp-item"><div class="mp-item-head"><div><span class="mp-grade '+grade+'">'+esc(i.grade||'미분류')+'</span><h2>'+esc(i.n)+'</h2></div><div class="mp-stock '+(i.k===0?'mp-zero':i.low?'mp-low':'')+'">'+(Number.isSafeInteger(i.k)?esc(i.k)+'개':'재고 확인 필요')+'</div></div><p class="mp-muted">'+esc(i.c)+' · '+esc(i.s)+' · '+esc(i.l)+'</p><p class="mp-muted">구매 '+(i.count===null||i.count===undefined?'횟수 미입력':esc(i.count)+'회')+' · 부족기준 '+esc(i.min)+'개 이하</p>'+(r?'<div class="mp-queue-info">구매대기 '+esc(r.qty)+'개 · '+esc(r.worker)+'<br>'+esc(timeText(r.createdAt))+'</div>':'')+'<div class="mp-actions">'+(!r?'<label>구매 수량 <input id="mp-qty-'+esc(i.c)+'" type="number" min="1" max="100000" step="1" value="1" inputmode="numeric"></label><button class="mp-primary" data-mp-queue="'+esc(i.c)+'">구매대기 추가</button>':'<button data-mp-status="검토완료" data-mp-id="'+esc(r.id)+'">검토완료</button><button data-mp-status="취소" data-mp-id="'+esc(r.id)+'">대기 취소</button>')+'</div><div class="mp-actions">'+productButtons(i)+'</div></article>';}).join('')||'<div class="mp-card mp-empty">해당 조건의 품목이 없습니다.</div>';
  setDisabled(busy);
 }
 function setDisabled(value){$('mp-refresh').disabled=value;$('masterPanel').querySelectorAll('[data-mp-queue],[data-mp-status]').forEach(b=>b.disabled=value||!canUse());}
